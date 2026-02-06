@@ -1,0 +1,361 @@
+<!-- Root HTML Document -->
+<!doctype html>
+<html lang="en" data-theme="light">
+  <!-- Head: Metadata, Styles, and Fonts -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liberation War Archive - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <!-- Body: Main Page Content -->
+  <body class="flex flex-col min-h-screen text-gray-800">
+    <!-- Navigation Bar -->
+    <div class="navbar bg-bd-green text-white sticky top-0 z-50 shadow-md">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-xl font-bold uppercase tracking-wider"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-bd-red flex items-center justify-center text-xs"
+            >
+              BD
+            </div>
+            <span>Liberation Archive</span>
+          </a>
+        </div>
+        <div class="flex-none hidden lg:block">
+          <ul class="menu menu-horizontal px-1 font-semibold text-sm">
+            <li><a href="index.html" class="active-nav">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost btn-circle text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h7"
+              />
+            </svg>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-gray-800"
+          >
+            <li>
+              <a href="index.html" class="text-bd-green font-bold">Home</a>
+            </li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section: Banner and Call to Action -->
+    <div
+      class="hero min-h-[80vh]"
+      style="
+        background-image: url(&quot;https://placehold.co/1920x1080/004d40/FFFFFF?text=National+Memorial&quot;);
+      "
+    >
+      <div class="hero-overlay bg-black/60"></div>
+      <div class="hero-content text-center text-neutral-content">
+        <div class="max-w-3xl">
+          <h1
+            class="mb-5 text-5xl md:text-7xl font-extrabold text-white leading-tight"
+          >
+            History of <span class="text-bd-red">Sacrifice</span> <br />& Glory
+          </h1>
+          <p class="mb-8 text-lg md:text-xl text-gray-200 font-light">
+            Explore the definitive archive of the 1971 Bangladesh Liberation
+            War. Documents, stories, and memories that shaped a nation.
+          </p>
+          <div class="flex flex-col md:flex-row gap-4 justify-center">
+            <a
+              href="documents.html"
+              class="btn bg-bd-green border-none hover:bg-green-800 text-white px-8 text-lg shadow-lg"
+              >Browse Documents</a
+            >
+            <a
+              href="gallery.html"
+              class="btn btn-outline border-2 border-white text-white hover:bg-white hover:text-bd-green px-8 text-lg"
+              >View Gallery</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section: Key Numbers -->
+    <section
+      class="py-16 bg-white shadow-sm border-b-4 border-bd-red relative -mt-10 mx-4 md:mx-auto max-w-6xl rounded-lg z-10"
+    >
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center px-6">
+        <div class="space-y-2">
+          <div class="text-4xl font-black text-bd-green">9</div>
+          <div class="text-sm font-bold uppercase tracking-wide text-gray-500">
+            Months of War
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-4xl font-black text-bd-red">3M</div>
+          <div class="text-sm font-bold uppercase tracking-wide text-gray-500">
+            Lives Sacrificed
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-4xl font-black text-bd-green">11</div>
+          <div class="text-sm font-bold uppercase tracking-wide text-gray-500">
+            Sectors
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-4xl font-black text-bd-red">1971</div>
+          <div class="text-sm font-bold uppercase tracking-wide text-gray-500">
+            Year of Victory
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section: Road to Independence -->
+    <section class="container mx-auto py-20 px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-bd-green mb-2">
+          Road to Independence
+        </h2>
+        <div class="h-1 w-24 bg-bd-red mx-auto"></div>
+      </div>
+
+      <ul
+        class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical"
+      >
+        <li>
+          <div class="timeline-middle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="h-5 w-5 text-bd-red"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <div class="timeline-start md:text-end mb-10 md:pr-10">
+            <time class="font-mono italic text-bd-green font-bold"
+              >Mar 7, 1971</time
+            >
+            <div class="text-xl font-bold text-gray-900 mt-1">
+              Historic Speech
+            </div>
+            <p class="text-gray-600 text-sm mt-2">
+              Bangabandhu's call for independence at Race Course Maidan.
+            </p>
+          </div>
+          <hr class="bg-bd-green" />
+        </li>
+        <li>
+          <hr class="bg-bd-green" />
+          <div class="timeline-middle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="h-5 w-5 text-bd-red"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <div class="timeline-end mb-10 md:pl-10">
+            <time class="font-mono italic text-bd-green font-bold"
+              >Mar 25, 1971</time
+            >
+            <div class="text-xl font-bold text-gray-900 mt-1">
+              Genocide Begins
+            </div>
+            <p class="text-gray-600 text-sm mt-2">
+              Operation Searchlight launches a brutal crackdown on civilians.
+            </p>
+          </div>
+          <hr class="bg-bd-green" />
+        </li>
+        <li>
+          <hr class="bg-bd-green" />
+          <div class="timeline-middle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="h-5 w-5 text-bd-red"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <div class="timeline-start md:text-end mb-10 md:pr-10">
+            <time class="font-mono italic text-bd-green font-bold"
+              >Dec 16, 1971</time
+            >
+            <div class="text-xl font-bold text-bd-red mt-1">Victory Day</div>
+            <p class="text-gray-600 text-sm mt-2">
+              Bangladesh emerges as an independent sovereign nation.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Archive Explore Section: Document, Interview, Gallery Cards -->
+    <section class="bg-white py-20 px-4">
+      <div class="container mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 text-bd-green">
+          Explore the Archive
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="card bg-base-100 shadow-xl border-t-4 border-bd-green hover:-translate-y-2 transition-transform duration-300"
+          >
+            <figure class="h-56">
+              <img
+                src="https://placehold.co/600x400/006a4e/ffffff?text=Documents"
+                class="w-full h-full object-cover"
+              />
+            </figure>
+            <div class="card-body">
+              <h2 class="card-title text-bd-green">Historical Documents</h2>
+              <p class="text-gray-500">Proclamations, treaties, and letters.</p>
+              <div class="card-actions justify-end mt-4">
+                <a
+                  href="documents.html"
+                  class="btn btn-sm bg-bd-green text-white hover:bg-green-800"
+                  >Read Now</a
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            class="card bg-base-100 shadow-xl border-t-4 border-bd-red hover:-translate-y-2 transition-transform duration-300"
+          >
+            <figure class="h-56">
+              <img
+                src="https://placehold.co/600x400/f42a41/ffffff?text=Interviews"
+                class="w-full h-full object-cover"
+              />
+            </figure>
+            <div class="card-body">
+              <h2 class="card-title text-bd-red">Video Interviews</h2>
+              <p class="text-gray-500">Testimonies from the front lines.</p>
+              <div class="card-actions justify-end mt-4">
+                <a
+                  href="interviews.html"
+                  class="btn btn-sm bg-bd-red text-white hover:bg-red-800"
+                  >Watch Now</a
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            class="card bg-base-100 shadow-xl border-t-4 border-bd-green hover:-translate-y-2 transition-transform duration-300"
+          >
+            <figure class="h-56">
+              <img
+                src="https://placehold.co/600x400/006a4e/ffffff?text=Gallery"
+                class="w-full h-full object-cover"
+              />
+            </figure>
+            <div class="card-body">
+              <h2 class="card-title text-bd-green">Photo Gallery</h2>
+              <p class="text-gray-500">Rare glimpses of 1971.</p>
+              <div class="card-actions justify-end mt-4">
+                <a
+                  href="gallery.html"
+                  class="btn btn-sm bg-bd-green text-white hover:bg-green-800"
+                  >View Gallery</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Footer: Always visible, so users can quickly find info or get in touch from anywhere on the site.
+    -->
+    <footer class="footer p-10 bg-bd-green text-white mt-auto">
+      <!--
+        Archive summary—shows the year and a short tagline so visitors always know what this site is about.
+      -->
+      <aside>
+        <div class="text-4xl font-bold mb-2">1971</div>
+        <!-- Logo or team photo could go here if we want to personalize the brand. -->
+        <p class="font-semibold">
+          Liberation War Archive<br />Preserving memories since 2024
+        </p>
+      </aside>
+      <!--
+        Section links—makes it easy to jump to other main pages without scrolling up.
+      -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Sections</header>
+        <a href="documents.html" class="link link-hover">Documents</a>
+        <a href="interviews.html" class="link link-hover">Interviews</a>
+        <a href="gallery.html" class="link link-hover">Gallery</a>
+      </nav>
+      <!--
+        Contact—lets users submit content or reach out if they have questions or want to help.
+      -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Contact</header>
+        <a href="contact.html" class="link link-hover">Submit Content</a>
+        <a class="link link-hover">info@archive.bd</a>
+      </nav>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

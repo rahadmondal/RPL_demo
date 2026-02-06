@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!--
+      Head: Loads all the styles and fonts we need for layout and icons.
+      Keeping this clean so the rest of the page looks good everywhere.
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interviews - Liberation War Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-gray-50">
+    <!--
+      Navbar: Stays at the top so users can always jump to other sections.
+      We use sticky+shadow for better UX and visibility.
+    -->
+    <div class="navbar bg-bd-green text-white sticky top-0 z-50 shadow-md">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-xl font-bold uppercase tracking-wider"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-bd-red flex items-center justify-center text-xs"
+            >
+              BD
+            </div>
+            <span>Liberation Archive</span>
+          </a>
+        </div>
+        <div class="flex-none hidden lg:block">
+          <ul class="menu menu-horizontal px-1 font-semibold text-sm">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html" class="active-nav">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost btn-circle text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h7"
+              />
+            </svg>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-gray-800"
+          >
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li>
+              <a href="interviews.html" class="font-bold text-bd-green"
+                >Interviews</a
+              >
+            </li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Page header: Sets the tone for the interviews section.
+      Short, bold, and inviting.
+    -->
+    <div class="bg-gray-100 py-10 text-center border-b border-gray-200">
+      <h1 class="text-4xl font-extrabold text-bd-green">Voices of Freedom</h1>
+      <p class="text-gray-500 mt-2">
+        Listen to the stories of courage, sacrifice, and survival directly from
+        the heroes.
+      </p>
+    </div>
+
+    <!--
+      Featured interview: We highlight one key story at the top for impact.
+      Uses a card layout with video and summary.
+    -->
+    <section class="container mx-auto py-12 px-4">
+      <div
+        class="card lg:card-side bg-white shadow-xl border-l-8 border-bd-red overflow-hidden"
+      >
+        <figure class="lg:w-3/5 bg-black">
+          <div class="w-full aspect-video">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/FFxW6qdHPc4?si=LE36rVDQUD8xsb1t"
+              title="Featured Interview"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+            ></iframe>
+          </div>
+        </figure>
+        <div class="card-body lg:w-2/5 p-8">
+          <div class="badge bg-bd-red text-white border-none mb-2">
+            Featured Story
+          </div>
+          <h2 class="card-title text-3xl text-bd-green mb-4">
+            Commander of Sector 2
+          </h2>
+          <p class="text-gray-600 mb-6">
+            An exclusive interview detailing the guerrilla warfare tactics used
+            during the monsoon of 1971. The commander shares personal anecdotes
+            of bravery and the strategic importance of the cracker platoon.
+          </p>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-user text-bd-green w-6"></i>
+              <span class="font-semibold">Interviewee:</span> Major (Retd)
+              Khaled
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-calendar-alt text-bd-green w-6"></i>
+              <span class="font-semibold">Recorded:</span> Dec 1998
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-bd-green w-6"></i>
+              <span class="font-semibold">Location:</span> Dhaka
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Video collection: Grid of more interviews for users who want to explore.
+      Each card is a different story or perspective.
+    -->
+    <section class="bg-gray-50 py-12 px-4">
+      <div class="container mx-auto">
+        <h3
+          class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-gray-200 pb-2"
+        >
+          <span class="border-b-4 border-bd-green pb-2">Video Collection</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="card bg-white shadow-lg hover:shadow-2xl transition duration-300"
+          >
+            <figure class="aspect-video relative w-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/ztyR-PZvyVM?si=yJMOVwwMvIXPuoZf"
+                title="Women in War"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                "
+                allowfullscreen
+              >
+              </iframe>
+            </figure>
+            <div class="card-body p-4">
+              <h2 class="card-title text-base">Women in War</h2>
+              <div class="badge badge-sm badge-outline">Bir Protik</div>
+              <p class="text-xs text-gray-500 mt-2">
+                The untold stories of female freedom fighters in the northern
+                sector.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card bg-white shadow-lg hover:shadow-2xl transition duration-300"
+          >
+            <figure class="aspect-video relative w-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/b2_Y2V0syN0?si=YR2xIhcColyJmA1W"
+                title="Radio Voices"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                "
+                allowfullscreen
+              >
+              </iframe>
+            </figure>
+            <div class="card-body p-4">
+              <h2 class="card-title text-base">Radio Voices</h2>
+              <div class="badge badge-sm badge-outline">Cultural Front</div>
+              <p class="text-xs text-gray-500 mt-2">
+                How Swadhin Bangla Betar Kendra inspired a nation.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card bg-white shadow-lg hover:shadow-2xl transition duration-300"
+          >
+            <figure class="aspect-video relative w-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/AlP7z1IY7dw?si=jfiSPWXVKFHW3fLH"
+                title="A Village's Tale"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                "
+                allowfullscreen
+              >
+              </iframe>
+            </figure>
+            <div class="card-body p-4">
+              <h2 class="card-title text-base">A Village's Tale</h2>
+              <div class="badge badge-sm badge-outline">Eyewitness</div>
+              <p class="text-xs text-gray-500 mt-2">
+                Villagers recounting the horrors of Operation Searchlight.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Written archive: Not all stories are on video, so we include diaries, letters, and transcripts.
+      Table makes it easy to scan and find something interesting.
+    -->
+    <section class="container mx-auto py-16 px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1">
+          <h3 class="text-3xl font-bold text-bd-green mb-4">Written Archive</h3>
+          <p class="text-gray-600 mb-6">
+            Not all stories were captured on camera. Explore our collection of
+            scanned diaries, hand-written letters from the battlefield, and
+            transcribed interviews.
+          </p>
+          <div class="card bg-bd-red text-white shadow-xl">
+            <div class="card-body">
+              <h2 class="card-title">
+                <i class="fas fa-upload"></i> Have a story?
+              </h2>
+              <p>
+                If you have a diary or letter from 1971, please submit it to our
+                archive.
+              </p>
+              <div class="card-actions justify-end">
+                <a
+                  href="contact.html"
+                  class="btn bg-white text-bd-red border-none hover:bg-gray-200"
+                  >Submit Now</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <div
+            class="overflow-x-auto bg-white rounded-lg shadow-md border border-gray-200"
+          >
+            <table class="table w-full">
+              <thead class="bg-gray-100 text-gray-700">
+                <tr>
+                  <th>Type</th>
+                  <th>Title / Description</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hover">
+                  <td><i class="fas fa-file-pdf text-red-500 text-xl"></i></td>
+                  <td>
+                    <div class="font-bold">Diary of a Mukti Joddha</div>
+                    <div class="text-sm opacity-50">
+                      Handwritten scan - Sector 4
+                    </div>
+                  </td>
+                  <td>Aug 1971</td>
+                  <td>
+                    <a
+                      href="/assets/docs/Amar Fashi Chai @Priyoboi.blogspot.coM.pdf"
+                      target="_blank"
+                      class="btn btn-xs btn-ghost text-bd-green border border-bd-green"
+                    >
+                      view
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover">
+                  <td><i class="fas fa-file-alt text-blue-500 text-xl"></i></td>
+                  <td>
+                    <div class="font-bold">
+                      Interview Transcript: Jahanara Imam
+                    </div>
+                    <div class="text-sm opacity-50">
+                      "Ekattorer Dingulee" Excerpt
+                    </div>
+                  </td>
+                  <td>1986</td>
+                  <td>
+                    <a
+                      href="/assets/docs/Amar Fashi Chai @Priyoboi.blogspot.coM.pdf"
+                      target="_blank"
+                      class="btn btn-xs btn-ghost text-bd-green border border-bd-green"
+                    >
+                      view
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover">
+                  <td>
+                    <i
+                      class="fas fa-envelope-open-text text-yellow-600 text-xl"
+                    ></i>
+                  </td>
+                  <td>
+                    <div class="font-bold">Letter to Mother</div>
+                    <div class="text-sm opacity-50">
+                      Sent from Agartala Camp
+                    </div>
+                  </td>
+                  <td>Jun 12, 1971</td>
+                  <td>
+                    <a
+                      href="/assets/docs/Amar Fashi Chai @Priyoboi.blogspot.coM.pdf"
+                      target="_blank"
+                      class="btn btn-xs btn-ghost text-bd-green border border-bd-green"
+                    >
+                      View
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover">
+                  <td><i class="fas fa-file-pdf text-red-500 text-xl"></i></td>
+                  <td>
+                    <div class="font-bold">Intellectuals Killing List</div>
+                    <div class="text-sm opacity-50">Recovered Document</div>
+                  </td>
+                  <td>Dec 1971</td>
+                  <td>
+                    <a
+                      href="/assets/docs/Amar Fashi Chai @Priyoboi.blogspot.coM.pdf"
+                      target="_blank"
+                      class="btn btn-xs btn-ghost text-bd-green border border-bd-green"
+                    >
+                      View
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Footer: Always visible, so users can quickly find info or get in touch from anywhere on the site.
+      Includes archive summary, section links, and contact info.
+    -->
+    <footer class="footer p-10 bg-bd-green text-white mt-auto">
+      <aside>
+        <div class="text-4xl font-bold mb-2">1971</div>
+        <p class="font-semibold">
+          Liberation War Archive<br />Preserving memories since 2024
+        </p>
+      </aside>
+      <nav>
+        <header class="footer-title opacity-100 text-white">Sections</header>
+        <a href="documents.html" class="link link-hover">Documents</a>
+        <a href="interviews.html" class="link link-hover">Interviews</a>
+        <a href="gallery.html" class="link link-hover">Gallery</a>
+      </nav>
+      <nav>
+        <header class="footer-title opacity-100 text-white">Contact</header>
+        <a href="contact.html" class="link link-hover">Submit Content</a>
+        <a class="link link-hover">info@archive.bd</a>
+      </nav>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

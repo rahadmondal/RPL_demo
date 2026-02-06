@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!--
+      Head: Loads styles and fonts for layout and icons.
+      Keeping this tidy so the gallery looks sharp everywhere.
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery - Liberation War Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="flex flex-col min-h-screen bg-gray-50">
+    <!--
+      Navbar: Always visible at the top so users can jump to other sections easily.
+      Sticky and shadowed for better UX.
+    -->
+    <div class="navbar bg-bd-green text-white sticky top-0 z-50 shadow-md">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-xl font-bold uppercase tracking-wider"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-bd-red flex items-center justify-center text-xs"
+            >
+              BD
+            </div>
+            <span>Liberation Archive</span>
+          </a>
+        </div>
+        <div class="flex-none hidden lg:block">
+          <ul class="menu menu-horizontal px-1 font-semibold text-sm">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html" class="active-nav">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost btn-circle text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h7"
+              />
+            </svg>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-gray-800"
+          >
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li>
+              <a href="gallery.html" class="font-bold text-bd-green">Gallery</a>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Page header: Sets the mood for the gallery.
+      Short, bold, and gives context for what users will see.
+    -->
+    <div class="bg-gray-100 py-12 text-center border-b border-gray-200">
+      <h1 class="text-4xl font-extrabold text-bd-green">
+        Visual History of 1971
+      </h1>
+      <p class="text-gray-500 mt-2 max-w-2xl mx-auto px-4">
+        A curated collection of photographs, rare video footage, and historical
+        posters depicting the struggle for independence.
+      </p>
+    </div>
+
+    <!--
+      War Photography: Main photo grid.
+      We use a grid for flexible layouts and hover overlays for extra info without clutter.
+    -->
+    <section class="container mx-auto py-16 px-4">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-8 w-1 bg-bd-red"></div>
+        <h2 class="text-3xl font-bold text-gray-800">War Photography</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64"
+        >
+          <img
+            src="https://placehold.co/600x400/333/eee?text=7th+March+Speech"
+            alt="7th March"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+          >
+            <h3 class="text-white font-bold text-xl">The Historic Speech</h3>
+            <p class="text-gray-300 text-sm">
+              March 7, 1971 - Race Course Maidan
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64"
+        >
+          <img
+            src="https://placehold.co/600x400/555/eee?text=Freedom+Fighters"
+            alt="Freedom Fighters"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+          >
+            <h3 class="text-white font-bold text-xl">Guerrilla Training</h3>
+            <p class="text-gray-300 text-sm">Mukti Bahini in action</p>
+          </div>
+        </div>
+
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64"
+        >
+          <img
+            src="https://placehold.co/600x400/444/eee?text=Refugees"
+            alt="Refugees"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+          >
+            <h3 class="text-white font-bold text-xl">The Refugee Crisis</h3>
+            <p class="text-gray-300 text-sm">Millions fleeing to India</p>
+          </div>
+        </div>
+
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64 lg:col-span-2"
+        >
+          <img
+            src="https://placehold.co/800x400/222/eee?text=Intellectuals+Memorial"
+            alt="Memorial"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+          >
+            <h3 class="text-white font-bold text-xl">
+              Rayer Bazar Killing Field
+            </h3>
+            <p class="text-gray-300 text-sm">
+              Dec 14, 1971 - Martyred Intellectuals
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64"
+        >
+          <img
+            src="https://placehold.co/600x400/666/eee?text=Victory"
+            alt="Victory"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
+          >
+            <h3 class="text-white font-bold text-xl">Victory Day</h3>
+            <p class="text-gray-300 text-sm">Dec 16, 1971 - Joy Bangla</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Rare Video Archives: Highlights important video footage.
+      Dark background to set it apart from the rest of the page.
+    -->
+    <section class="bg-gray-900 text-white py-16">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-8 w-1 bg-bd-red"></div>
+          <h2 class="text-3xl font-bold">Rare Video Archives</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="card bg-gray-800 shadow-xl border border-gray-700">
+            <figure class="aspect-video w-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                frameborder="0"
+                allowfullscreen
+              ></iframe>
+            </figure>
+            <div class="card-body p-5">
+              <h2 class="card-title text-bd-green">Concert for Bangladesh</h2>
+              <p class="text-sm text-gray-400">
+                1971 - Madison Square Garden. George Harrison and Pandit Ravi
+                Shankar's historic initiative.
+              </p>
+              <div class="card-actions justify-end mt-2">
+                <div class="badge badge-outline text-gray-400">Archive</div>
+                <div class="badge badge-outline text-gray-400">
+                  International
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-800 shadow-xl border border-gray-700">
+            <figure class="aspect-video w-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                frameborder="0"
+                allowfullscreen
+              ></iframe>
+            </figure>
+            <div class="card-body p-5">
+              <h2 class="card-title text-bd-green">Surrender Ceremony</h2>
+              <p class="text-sm text-gray-400">
+                Rare footage of the signing of the Instrument of Surrender in
+                Dhaka.
+              </p>
+              <div class="card-actions justify-end mt-2">
+                <div class="badge badge-outline text-gray-400">Documentary</div>
+                <div class="badge badge-outline text-gray-400">Victory</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Wartime Posters & Art: Carousel for posters and artwork.
+      Horizontal scroll makes it easy to browse lots of images in a small space.
+    -->
+    <section class="container mx-auto py-16 px-4">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-8 w-1 bg-bd-red"></div>
+        <h2 class="text-3xl font-bold text-gray-800">Wartime Posters & Art</h2>
+      </div>
+
+      <div
+        class="carousel carousel-center w-full p-4 space-x-4 bg-gray-200 rounded-box"
+      >
+        <div class="carousel-item relative group">
+          <img
+            src="https://placehold.co/300x400/8b0000/fff?text=Stop+Genocide"
+            class="rounded-box h-80 shadow-lg"
+          />
+          <div
+            class="absolute bottom-0 w-full bg-black/70 text-white text-center py-2 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            Stop Genocide
+          </div>
+        </div>
+
+        <div class="carousel-item relative group">
+          <img
+            src="https://placehold.co/300x400/004d00/fff?text=Banglar+Mayer+Dam"
+            class="rounded-box h-80 shadow-lg"
+          />
+          <div
+            class="absolute bottom-0 w-full bg-black/70 text-white text-center py-2 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            Help Bangladesh
+          </div>
+        </div>
+
+        <div class="carousel-item relative group">
+          <img
+            src="https://placehold.co/300x400/333/fff?text=Mukti+Juddho"
+            class="rounded-box h-80 shadow-lg"
+          />
+          <div
+            class="absolute bottom-0 w-full bg-black/70 text-white text-center py-2 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            Mukti Bahini Art
+          </div>
+        </div>
+
+        <div class="carousel-item relative group">
+          <img
+            src="https://placehold.co/300x400/555/fff?text=Sept+1971"
+            class="rounded-box h-80 shadow-lg"
+          />
+          <div
+            class="absolute bottom-0 w-full bg-black/70 text-white text-center py-2 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            Artist: Quamrul Hassan
+          </div>
+        </div>
+
+        <div class="carousel-item relative group">
+          <img
+            src="https://placehold.co/300x400/111/fff?text=Victory"
+            class="rounded-box h-80 shadow-lg"
+          />
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-500 mt-4 italic">
+        <i class="fas fa-arrows-alt-h"></i> Scroll horizontally to view more
+        posters
+      </p>
+    </section>
+
+    <!--
+      Footer: Always visible, so users can quickly find info or get in touch from anywhere on the site.
+      Includes archive summary, section links, and contact info.
+    -->
+    <footer class="footer p-10 bg-bd-green text-white mt-auto">
+      <aside>
+        <div class="text-4xl font-bold mb-2">1971</div>
+        <!-- Logo or team photo could go here if we want to personalize the brand. -->
+        <p class="font-semibold">
+          Liberation War Archive<br />Preserving memories since 2024
+        </p>
+      </aside>
+      <!-- Section links—makes it easy to jump to other main pages without scrolling up. -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Sections</header>
+        <a href="documents.html" class="link link-hover">Documents</a>
+        <a href="interviews.html" class="link link-hover">Interviews</a>
+        <a href="gallery.html" class="link link-hover">Gallery</a>
+      </nav>
+      <!-- Contact—lets users submit content or reach out if they have questions or want to help. -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Contact</header>
+        <a href="contact.html" class="link link-hover">Submit Content</a>
+        <a class="link link-hover">info@archive.bd</a>
+      </nav>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

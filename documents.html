@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <!--
+    Hey there! 👋
+    This is the Documents page for the Liberation War Archive.
+    Here you'll find all the setup—fonts, styles, and scripts—to make things look awesome.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents - Liberation War Archive</title>
+    <!-- Tailwind CSS: makes layout and design super flexible -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- DaisyUI: adds some really handy UI components on top of Tailwind -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <!-- Font Awesome: for all those cool icons everywhere -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Our own custom styles (tweak as you like!) -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      /*
+        Just a bit of extra flair for the archive vibe.
+        Makes the tabs taller and gives cards a nice pop on hover.
+      */
+      .tab-content {
+        min-height: 50vh;
+      }
+      .doc-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--bd-green);
+      }
+    </style>
+  </head>
+
+  <body class="flex flex-col min-h-screen bg-gray-100 font-sans">
+    <!--
+      Top Navigation Bar
+      The main menu—click around to explore the archive!
+    -->
+    <div class="navbar bg-bd-green text-white sticky top-0 z-50 shadow-xl">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-xl font-bold uppercase tracking-wider"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-bd-red flex items-center justify-center text-xs border-2 border-white"
+            >
+              BD
+            </div>
+            <span>Liberation Archive</span>
+          </a>
+        </div>
+        <div class="flex-none hidden lg:block">
+          <ul class="menu menu-horizontal px-1 font-semibold text-sm">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html" class="active-nav">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Page Header
+      Big title, a little intro, and a search box to help you find what you need.
+    -->
+    <div class="bg-white border-b border-gray-200 py-10">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-bd-green mb-3">
+          Historical Documents Catalog
+        </h1>
+        <p class="text-gray-500 mb-8 max-w-2xl mx-auto">
+          Access the official records, secret correspondences, and declarations
+          that paved the way for Bangladesh's independence.
+        </p>
+        <div class="join w-full max-w-lg shadow-sm">
+          <input
+            class="input input-bordered join-item w-full focus:outline-none focus:border-bd-green"
+            placeholder="Search by keyword, date, or person..."
+          />
+          <button
+            class="btn bg-bd-green border-bd-green text-white join-item hover:bg-green-800"
+          >
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Main Content
+      All the documents live here, sorted into tabs so you can browse by type.
+    -->
+    <main class="container mx-auto py-12 px-4">
+      <div role="tablist" class="tabs tabs-lifted tabs-lg mb-8">
+        <!--
+          Tab: Declarations
+          All the big official statements and proclamations from 1971.
+        -->
+        <input
+          type="radio"
+          name="archive_tabs"
+          role="tab"
+          class="tab font-bold text-lg text-bd-green"
+          aria-label="Declarations"
+          checked
+        />
+        <div
+          role="tabpanel"
+          class="tab-content bg-base-100 border-base-300 rounded-box p-6 shadow-md"
+        >
+          <!--
+            Official Proclamations
+            The really important public documents from the war.
+          -->
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-gray-800">
+              <i class="fas fa-scroll text-bd-red mr-2"></i> Official
+              Proclamations
+            </h2>
+            <span class="text-xs text-gray-400">Showing 2 Documents</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!--
+              Declaration Card 1
+              Quick summary of a key document—click to see more!
+            -->
+            <div
+              class="card bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 doc-card"
+            >
+              <div class="card-body p-5">
+                <div class="flex justify-between items-start">
+                  <div
+                    class="badge bg-red-100 text-red-600 border-none p-3 font-semibold"
+                  >
+                    Mar 26, 1971
+                  </div>
+                  <i class="fas fa-file-pdf text-3xl text-gray-300"></i>
+                </div>
+                <h3 class="card-title text-bd-green mt-3">
+                  Declaration of Independence
+                </h3>
+                <p class="text-sm text-gray-500 line-clamp-2">
+                  The historic message transmitted via EPR wireless declaring
+                  independence just before Bangabandhu's arrest.
+                </p>
+                <div
+                  class="card-actions justify-end mt-4 items-center border-t pt-3"
+                >
+                  <span class="text-xs text-gray-400 mr-auto font-mono"
+                    >ID: DEC-001</span
+                  >
+                  <button
+                    class="btn btn-sm btn-outline border-bd-green text-bd-green hover:bg-bd-green hover:text-white"
+                    onclick="
+                      openDocModal(
+                        'Declaration of Independence',
+                        'March 26, 1971',
+                        'Official Declaration',
+                        'Bangabandhu Sheikh Mujibur Rahman via EPR Wireless',
+                        'This is a text of the declaration of independence sent via wireless message. It called upon the people of Bangladesh to resist the occupation forces. The message was transmitted moments before the Pakistani army arrested Bangabandhu.',
+                        'High',
+                      )
+                    "
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Declaration Card 2 -->
+            <div
+              class="card bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 doc-card"
+            >
+              <div class="card-body p-5">
+                <div class="flex justify-between items-start">
+                  <div
+                    class="badge bg-red-100 text-red-600 border-none p-3 font-semibold"
+                  >
+                    Apr 10, 1971
+                  </div>
+                  <i class="fas fa-file-image text-3xl text-gray-300"></i>
+                </div>
+                <h3 class="card-title text-bd-green mt-3">
+                  Mujibnagar Proclamation
+                </h3>
+                <p class="text-sm text-gray-500 line-clamp-2">
+                  The formal legal instrument that established the Provisional
+                  Government of Bangladesh.
+                </p>
+                <div
+                  class="card-actions justify-end mt-4 items-center border-t pt-3"
+                >
+                  <span class="text-xs text-gray-400 mr-auto font-mono"
+                    >ID: DEC-002</span
+                  >
+                  <button
+                    class="btn btn-sm btn-outline border-bd-green text-bd-green hover:bg-bd-green hover:text-white"
+                    onclick="
+                      openDocModal(
+                        'Proclamation of Independence',
+                        'April 10, 1971',
+                        'Legal Instrument',
+                        'Constituent Assembly (Mujibnagar)',
+                        'This proclamation served as the interim constitution of Bangladesh. It confirmed the declaration of March 26 and established the legal basis for the war of liberation.',
+                        'Critical',
+                      )
+                    "
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          Tab: Correspondence
+          Letters, memos, and secret messages from the time.
+        -->
+        <input
+          type="radio"
+          name="archive_tabs"
+          role="tab"
+          class="tab font-bold text-lg text-bd-green"
+          aria-label="Correspondence"
+        />
+        <div
+          role="tabpanel"
+          class="tab-content bg-base-100 border-base-300 rounded-box p-6 shadow-md"
+        >
+          <!--
+            Letters & Memos
+            Personal and official messages that shaped history.
+          -->
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-gray-800">
+              <i class="fas fa-envelope-open-text text-yellow-600 mr-2"></i>
+              Letters & Memos
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Correspondence Card 1 -->
+            <div
+              class="card bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 doc-card"
+            >
+              <div class="card-body p-5">
+                <div class="flex justify-between items-start">
+                  <div
+                    class="badge bg-yellow-100 text-yellow-700 border-none p-3 font-semibold"
+                  >
+                    Mar 1971
+                  </div>
+                  <i class="fas fa-file-contract text-3xl text-gray-300"></i>
+                </div>
+                <h3 class="card-title text-bd-green mt-3">
+                  Operation Searchlight Intel
+                </h3>
+                <p class="text-sm text-gray-500 line-clamp-2">
+                  Leaked memo regarding the military crackdown plan by Pakistani
+                  forces.
+                </p>
+                <div
+                  class="card-actions justify-end mt-4 items-center border-t pt-3"
+                >
+                  <span class="text-xs text-gray-400 mr-auto font-mono"
+                    >ID: INT-055</span
+                  >
+                  <button
+                    class="btn btn-sm btn-outline border-bd-green text-bd-green hover:bg-bd-green hover:text-white"
+                    onclick="
+                      openDocModal(
+                        'Operation Searchlight Memo',
+                        'March 1971',
+                        'Intelligence Report',
+                        'Recovered Documents',
+                        'Details of the brutal military operation planned to crush the Bengali nationalist movement. Includes troop movements and target areas in Dhaka.',
+                        'Confidential',
+                      )
+                    "
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          Tab: Treaties
+          The agreements and treaties that ended the war and created Bangladesh.
+        -->
+        <input
+          type="radio"
+          name="archive_tabs"
+          role="tab"
+          class="tab font-bold text-lg text-bd-green"
+          aria-label="Treaties"
+        />
+        <div
+          role="tabpanel"
+          class="tab-content bg-base-100 border-base-300 rounded-box p-6 shadow-md"
+        >
+          <!--
+            Treaties & Agreements
+            These documents made peace and independence official.
+          -->
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-gray-800">
+              <i class="fas fa-handshake text-bd-green mr-2"></i> Treaties &
+              Agreements
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Treaty Card 1 -->
+            <div
+              class="card bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 doc-card"
+            >
+              <div class="card-body p-5">
+                <div class="flex justify-between items-start">
+                  <div
+                    class="badge bg-green-100 text-bd-green border-none p-3 font-semibold"
+                  >
+                    Dec 16, 1971
+                  </div>
+                  <i class="fas fa-signature text-3xl text-gray-300"></i>
+                </div>
+                <h3 class="card-title text-bd-green mt-3">
+                  Instrument of Surrender
+                </h3>
+                <p class="text-sm text-gray-500 line-clamp-2">
+                  The document marking the end of the war and the victory of
+                  Bangladesh.
+                </p>
+                <div
+                  class="card-actions justify-end mt-4 items-center border-t pt-3"
+                >
+                  <span class="text-xs text-gray-400 mr-auto font-mono"
+                    >ID: VIC-1971</span
+                  >
+                  <button
+                    class="btn btn-sm btn-outline border-bd-green text-bd-green hover:bg-bd-green hover:text-white"
+                    onclick="
+                      openDocModal(
+                        'Instrument of Surrender',
+                        'December 16, 1971',
+                        'Military Treaty',
+                        'Signed at Ramna Race Course',
+                        'This document outlines the terms of surrender of the Pakistani Eastern Command to the Allied Forces of Bangladesh and India. It was signed by Lt. Gen. A.A.K. Niazi and Lt. Gen. J.S. Aurora.',
+                        'Public',
+                      )
+                    "
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!--
+      Document Details Modal
+      Click "View Details" on any document to see everything about it in this popup.
+    -->
+    <dialog
+      id="doc_details_modal"
+      class="modal modal-bottom sm:modal-middle backdrop-blur-sm"
+    >
+      <div
+        class="modal-box w-11/12 max-w-3xl bg-white p-0 overflow-hidden border-t-8 border-bd-green shadow-2xl"
+      >
+        <!-- Modal Header: Title, date, and type -->
+        <div
+          class="bg-gray-50 p-6 border-b border-gray-100 flex justify-between items-center"
+        >
+          <div>
+            <h3 id="m_title" class="font-bold text-2xl text-bd-green">
+              Document Title
+            </h3>
+            <p class="text-sm text-gray-500 mt-1">
+              <i class="far fa-calendar-alt"></i>
+              <span id="m_date">Date</span> |
+              <span id="m_type" class="badge badge-sm badge-ghost">Type</span>
+            </p>
+          </div>
+          <form method="dialog">
+            <button
+              class="btn btn-sm btn-circle btn-ghost text-gray-500 hover:text-red-500"
+            >
+              <i class="fas fa-times text-lg"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Modal Body: Source, relevance, archive ID, and description -->
+        <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="col-span-1 space-y-4 border-r border-gray-100 pr-4">
+            <div>
+              <h4
+                class="text-xs font-bold text-gray-400 uppercase tracking-wide"
+              >
+                Source / Issuer
+              </h4>
+              <p id="m_source" class="font-semibold text-gray-700 mt-1">
+                Source Name
+              </p>
+            </div>
+            <div>
+              <h4
+                class="text-xs font-bold text-gray-400 uppercase tracking-wide"
+              >
+                Relevance Level
+              </h4>
+              <p id="m_relevance" class="text-bd-red font-bold mt-1">High</p>
+            </div>
+            <div>
+              <h4
+                class="text-xs font-bold text-gray-400 uppercase tracking-wide"
+              >
+                Archive ID
+              </h4>
+              <p
+                class="font-mono text-gray-600 bg-gray-100 inline-block px-2 py-1 rounded text-xs mt-1"
+              >
+                ARCH-2024-X
+              </p>
+            </div>
+          </div>
+
+          <div class="col-span-2">
+            <h4 class="font-bold text-gray-800 mb-2">Description & Context</h4>
+            <p
+              id="m_desc"
+              class="text-gray-600 text-sm leading-relaxed text-justify"
+            >
+              Description goes here...
+            </p>
+
+            <div
+              class="mt-6 p-4 bg-yellow-50 border border-yellow-100 rounded-lg"
+            >
+              <p class="text-xs text-yellow-800 italic">
+                <i class="fas fa-info-circle mr-1"></i> Note: This is a digital
+                copy of the original historical artifact.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer: Close button -->
+        <div
+          class="bg-gray-50 p-4 flex justify-end gap-3 border-t border-gray-100"
+        >
+          <button
+            class="btn btn-sm btn-ghost text-gray-500"
+            onclick="document.getElementById('doc_details_modal').close()"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
+    </dialog>
+
+    <!--
+      Footer
+      Quick links and contact info—always at the bottom of the page.
+    -->
+    <footer class="footer p-10 bg-bd-green text-white mt-auto">
+      <aside>
+        <div class="text-4xl font-bold mb-2">1971</div>
+        <p class="font-semibold">
+          Liberation War Archive<br />Preserving memories since 2024
+        </p>
+      </aside>
+      <nav>
+        <header class="footer-title opacity-100 text-white">Sections</header>
+        <a href="documents.html" class="link link-hover">Documents</a>
+        <a href="interviews.html" class="link link-hover">Interviews</a>
+        <a href="gallery.html" class="link link-hover">Gallery</a>
+      </nav>
+      <nav>
+        <header class="footer-title opacity-100 text-white">Contact</header>
+        <a href="contact.html" class="link link-hover">Submit Content</a>
+        <a class="link link-hover">info@archive.bd</a>
+      </nav>
+    </footer>
+    <!-- Custom JS for interactivity -->
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

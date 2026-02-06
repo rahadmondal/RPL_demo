@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!--
+      Head: Loads styles and fonts for layout and icons.
+      Keeping this tidy so the contact page looks sharp everywhere.
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Liberation War Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-gray-50">
+    <!--
+      Navbar: Always visible at the top so users can jump to other sections easily.
+      Sticky and shadowed for better UX.
+    -->
+    <div class="navbar bg-bd-green text-white sticky top-0 z-50 shadow-md">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-xl font-bold uppercase tracking-wider"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-bd-red flex items-center justify-center text-xs"
+            >
+              BD
+            </div>
+            <span>Liberation Archive</span>
+          </a>
+        </div>
+        <div class="flex-none hidden lg:block">
+          <ul class="menu menu-horizontal px-1 font-semibold text-sm">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html" class="active-nav">Contact</a></li>
+          </ul>
+        </div>
+        <div class="dropdown dropdown-end lg:hidden">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost btn-circle text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h7"
+              />
+            </svg>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-gray-800"
+          >
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documents.html">Documents</a></li>
+            <li><a href="interviews.html">Interviews</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li>
+              <a href="contact.html" class="font-bold text-bd-green">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Main content: Two columns on large screens, stacked on mobile.
+      Left: Info and admin contacts. Right: Submission form.
+    -->
+    <main class="container mx-auto py-12 px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="space-y-8">
+          <div>
+            <h1 class="text-4xl font-bold text-bd-green mb-4">Get in Touch</h1>
+            <p class="text-lg text-gray-600">
+              We want to hear from you—feedback, stories, or rare materials are
+              all welcome. This helps us keep the archive growing and accurate.
+            </p>
+          </div>
+
+          <!-- Admin contact card: Shows how to reach the archive team directly. -->
+          <div class="card bg-white shadow-lg border border-gray-200">
+            <div class="card-body">
+              <h2 class="card-title text-bd-green mb-4 border-b pb-2">
+                Archive Administration
+              </h2>
+              <div class="space-y-4">
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-10 h-10 rounded-full bg-bd-green/10 flex items-center justify-center text-bd-green"
+                  >
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Email</h3>
+                    <p class="text-sm text-gray-600">
+                      info@liberationarchive.bd
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-10 h-10 rounded-full bg-bd-green/10 flex items-center justify-center text-bd-green"
+                  >
+                    <i class="fas fa-phone"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Phone</h3>
+                    <p class="text-sm text-gray-600">+880 1234 567890</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-10 h-10 rounded-full bg-bd-green/10 flex items-center justify-center text-bd-green"
+                  >
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Address</h3>
+                    <p class="text-sm text-gray-600">
+                      Agargaon, Dhaka, Bangladesh
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submission form: Users can send a message or contribute materials. -->
+        <div class="card bg-white shadow-2xl border border-gray-200">
+          <div class="card-body">
+            <h2 class="card-title mb-6 text-gray-800">
+              Send a Message / Contribute
+            </h2>
+
+            <!--
+              Form: Collects user info, message, and optional file upload.
+              We use 'novalidate' so we can show custom error messages.
+            -->
+            <form id="contactForm" class="space-y-4" novalidate>
+              <!-- Name input: Required for follow-up. -->
+              <div class="form-control">
+                <label class="label" for="name"
+                  ><span class="label-text font-semibold"
+                    >Your Name <span class="text-red-500">*</span></span
+                  ></label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Full Name"
+                  class="input input-bordered w-full focus:outline-none focus:border-bd-green"
+                />
+                <small class="text-red-500 mt-1 hidden" id="error-name"
+                  >Name is required</small
+                >
+              </div>
+
+              <!-- Email input: Required so we can reply. -->
+              <div class="form-control">
+                <label class="label" for="email"
+                  ><span class="label-text font-semibold"
+                    >Email Address <span class="text-red-500">*</span></span
+                  ></label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="example@email.com"
+                  class="input input-bordered w-full focus:outline-none focus:border-bd-green"
+                />
+                <small class="text-red-500 mt-1 hidden" id="error-email"
+                  >Please enter a valid email address</small
+                >
+              </div>
+
+              <!-- Subject dropdown: Helps us route the message to the right person. -->
+              <div class="form-control">
+                <label class="label" for="subject"
+                  ><span class="label-text font-semibold"
+                    >Subject <span class="text-red-500">*</span></span
+                  ></label
+                >
+                <select
+                  id="subject"
+                  class="select select-bordered w-full focus:outline-none focus:border-bd-green"
+                >
+                  <option value="" disabled selected>Select a topic</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="contribution">
+                    Material Contribution (Photo/Doc)
+                  </option>
+                  <option value="feedback">Feedback</option>
+                </select>
+                <small class="text-red-500 mt-1 hidden" id="error-subject"
+                  >Please select a subject</small
+                >
+              </div>
+
+              <!-- Message box: Required, main content of the submission. -->
+              <div class="form-control">
+                <label class="label" for="message"
+                  ><span class="label-text font-semibold"
+                    >Message <span class="text-red-500">*</span></span
+                  ></label
+                >
+                <textarea
+                  id="message"
+                  class="textarea textarea-bordered h-24 w-full focus:outline-none focus:border-bd-green"
+                  placeholder="Your message here..."
+                ></textarea>
+                <small class="text-red-500 mt-1 hidden" id="error-message"
+                  >Message cannot be empty</small
+                >
+              </div>
+
+              <!-- File upload: Optional, for photos or documents. -->
+              <div class="form-control">
+                <label class="label" for="file"
+                  ><span class="label-text font-semibold"
+                    >Upload Materials (Optional)</span
+                  ></label
+                >
+                <input
+                  type="file"
+                  id="file"
+                  class="file-input file-input-bordered file-input-md w-full file-input-success focus:outline-none"
+                  accept=".jpg,.jpeg,.png,.pdf"
+                />
+                <label class="label">
+                  <span class="label-text-alt text-gray-500"
+                    >Allowed: JPG, PNG, PDF (Max 5MB)</span
+                  >
+                </label>
+                <small class="text-red-500 mt-1 hidden" id="error-file"
+                  >Invalid file</small
+                >
+              </div>
+
+              <!-- Submit button: Sends the form. -->
+              <button
+                type="submit"
+                class="btn bg-bd-green text-white w-full mt-4 hover:bg-green-800 border-none text-lg"
+              >
+                <i class="fas fa-paper-plane mr-2"></i> Submit
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!--
+      Footer: Always visible, so users can quickly find info or get in touch from anywhere on the site.
+      Includes archive summary, section links, and contact info.
+    -->
+    <footer class="footer p-10 bg-bd-green text-white mt-auto">
+      <aside>
+        <div class="text-4xl font-bold mb-2">1971</div>
+        <!-- Logo or team photo could go here if we want to personalize the brand. -->
+        <p class="font-semibold">
+          Liberation War Archive<br />Preserving memories since 2024
+        </p>
+      </aside>
+      <!-- Section links—makes it easy to jump to other main pages without scrolling up. -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Sections</header>
+        <a href="documents.html" class="link link-hover">Documents</a>
+        <a href="interviews.html" class="link link-hover">Interviews</a>
+        <a href="gallery.html" class="link link-hover">Gallery</a>
+      </nav>
+      <!-- Contact—lets users submit content or reach out if they have questions or want to help. -->
+      <nav>
+        <header class="footer-title opacity-100 text-white">Contact</header>
+        <a href="contact.html" class="link link-hover">Submit Content</a>
+        <a class="link link-hover">info@archive.bd</a>
+      </nav>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
